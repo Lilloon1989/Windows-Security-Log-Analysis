@@ -23,7 +23,7 @@ The purpose of this investigation was to examine Windows Security Event Logs to 
 - Timestamp: 12/22/2026 11:11:49 AM
 - Failure Reason: Unknown username or bad password
 - Logon Type: 2 (Interactive)
-- Workstation: LOONSHI
+- Workstation: [REDACTED]
 - Source Network Address: `::1`
 
 ## 5. Security Assessment
