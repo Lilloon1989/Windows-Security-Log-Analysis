@@ -1,24 +1,22 @@
-# Windows-Security-Log-Analysis
-Hands-on Windows Security Event Log investigation and SOC Analyst fundamentals.
-
 # Windows Security Log Analysis
+
+Hands-on Windows Security Event Log investigation and SOC Analyst fundamentals.
 
 ## Project Overview
 
-This project documents a hands-on Windows Security Event Log investigation using Windows Event Viewer.
+This project documents a practical investigation of Windows Security events using **Windows Event Viewer**. The lab focused on understanding credential-related activity and examining a controlled failed logon attempt.
 
-The objective was to understand Windows authentication events, investigate failed login attempts, and identify activity that could require further security investigation.
+The goal was to practice evidence-based analysis: identify what the event records show, distinguish observed facts from assumptions, and document findings without exposing personal device information.
 
 ## Skills Demonstrated
 
-- Windows Event Viewer navigation
-- Windows Security Event Log analysis
-- Authentication event investigation
-- Failed login analysis
-- Understanding Windows Event IDs
-- Basic security incident assessment
-- Identifying potential insider threats
-- Technical documentation
+- Navigating Windows Event Viewer
+- Filtering and reviewing Windows Security logs
+- Investigating Windows Event IDs 5382 and 4625
+- Interpreting authentication failure details and logon types
+- Recognizing local versus remote source addresses
+- Separating observed evidence from potential threat scenarios
+- Writing investigation notes while protecting sensitive information
 
 ## Lab Environment
 
@@ -27,54 +25,64 @@ The objective was to understand Windows authentication events, investigate faile
 | Operating System | Windows |
 | Investigation Tool | Windows Event Viewer |
 | Log Source | Windows Security |
-| Investigation Type | Hands-on security log analysis |
+| Investigation Type | Hands-on security event analysis |
+
+**Privacy:** This lab was performed on a personal computer. Personal account names, computer/domain identifiers, session identifiers, and selected timestamps have been redacted from public screenshots and documentation.
 
 ## Events Investigated
 
-| Event ID | Description |
-|---|---|
-| 5382 | Windows Credential Manager activity |
-| 4625 | Failed logon |
+| Event ID | Description | Lab result |
+|---|---|---|
+| 5382 | Credential Manager credential-read activity | Reviewed an event recorded as Audit Success |
+| 4625 | Failed logon | Generated and investigated one controlled failed logon using a nonexistent test username |
 
 ## Investigation Findings
 
 ### Event ID 5382 — Credential Manager
 
-Examined a Windows credential-related security event and reviewed the account, logon session identifier, timestamp, and audit status.
+The event description indicated that a stored vault credential was read. The event was marked **Audit Success**, meaning the audited action succeeded. This status alone does not establish whether the activity was authorized or malicious.
 
-The event was recorded as Audit Success. This does not independently establish whether the activity was malicious.
+Personal identifiers were redacted before publishing the screenshot.
 
 ### Event ID 4625 — Failed Logon
 
-Generated a controlled failed login attempt using a nonexistent test username.
+A controlled test was performed using a nonexistent username. The resulting event showed:
 
-Findings:
-- Account: `fakeuser`
+- Test account name: `fakeuser`
 - Failure reason: Unknown username or bad password
 - Logon Type: 2 (Interactive)
 - Source address: `::1` (IPv6 loopback)
+- Status: `0xc000006d`
+- Substatus: `0xc0000064`
 
-The event was consistent with the controlled test performed during the lab.
+The source address `::1` is the IPv6 loopback address, indicating that this test logon attempt originated locally on the same computer. The event was consistent with the controlled test; it was not evidence of an external attack.
+
+## Screenshots
+
+### Event ID 4625 — Controlled Failed Logon
+
+![Redacted Event ID 4625 screenshot](screenshots/event-4625-redacted.png)
+
+### Event ID 5382 — Credential Manager
+
+![Redacted Event ID 5382 screenshot](screenshots/event-5382.png)
 
 ## Security Analysis
 
-This exercise demonstrated why security analysts must investigate authentication events rather than automatically classify every failed login as an attack.
+A single failed logon does not establish a brute-force attack. Repeated failures, followed by a successful logon, may warrant further investigation and correlation with other events.
 
-Multiple failed login attempts followed by a successful login could indicate suspicious activity, including a potential brute-force attack.
+Likewise, an internal or local source address should be evaluated in context. Analysts should avoid labeling activity malicious without supporting evidence.
 
-Internal network addresses also require investigation because security threats can originate from inside an organization's network.
+## Investigation Report
 
-## Conclusion
-
-This project provided practical experience examining Windows Security Event Logs and investigating authentication activity.
-
-I learned how to identify important Windows Event IDs, interpret failed login events, examine logon types, and distinguish observed evidence from potential security threats.
+See the full [Windows Security Log Investigation](Windows-Security-Log-Investigation.md) for the documented findings and assessment.
 
 ## Future Improvements
 
-- Investigate successful login events (4624).
+- Investigate successful logon events (4624).
 - Correlate failed and successful authentication events.
-- Analyze additional Windows security events.
+- Examine additional Windows security events.
+- Practice analyzing exported event logs and correlating activity.
 - Explore centralized security monitoring and SIEM tools.
 
 ---
